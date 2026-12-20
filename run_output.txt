@@ -1,0 +1,56 @@
+Prices 2019-12-31 to 2025-12-30, 1507 return days
+Weights: {'SPY': np.float64(0.3), 'QQQ': np.float64(0.2), 'TLT': np.float64(0.2), 'GLD': np.float64(0.1), 'IEF': np.float64(0.1), 'IWM': np.float64(0.1)}
+
+=== FULL SAMPLE  (n=1507 days) ===
+Parametric 99% 1-day VaR: $20,646   (daily vol 0.887%)
+     Weight %  Marginal VaR (per $1)  Component VaR $  VaR contrib %  Incremental VaR $
+SPY      30.0                 0.0281        8425.3660        40.8091          2487.6929
+QQQ      20.0                 0.0339        6784.4146        32.8610          2916.4787
+TLT      20.0                 0.0056        1114.0998         5.3962         -4522.4802
+GLD      10.0                 0.0077         771.1819         3.7353         -1580.3410
+IEF      10.0                 0.0028         280.9678         1.3609         -2013.6610
+IWM      10.0                 0.0327        3269.7878        15.8375          1193.4512
+CHECK: sum(component VaR) = 20,645.8179 vs total VaR = 20,645.8179  -> diff 3.64e-12
+Historical-sim 99% VaR: $24,375 | 97.5% ES: $26,304
+
+=== STRESS 2020-02-19 to 2020-04-30  (n=51 days) ===
+Parametric 99% 1-day VaR: $53,714   (daily vol 2.309%)
+     Weight %  Marginal VaR (per $1)  Component VaR $  VaR contrib %  Incremental VaR $
+SPY      30.0                 0.0922       27660.5705        51.4959         14765.8268
+QQQ      20.0                 0.0904       18070.2704        33.6416          8358.3029
+TLT      20.0                -0.0160       -3201.6204        -5.9605        -18883.1767
+GLD      10.0                 0.0160        1599.6053         2.9780         -4361.6241
+IEF      10.0                -0.0067        -673.8985        -1.2546         -6753.1389
+IWM      10.0                 0.1026       10259.1576        19.0996          5284.2955
+CHECK: sum(component VaR) = 53,714.0849 vs total VaR = 53,714.0849  -> diff 0.00e+00
+Stress hist-sim 99% VaR: $58,196 | 97.5% ES: $58,196
+
+Correlations full:
+ Ticker   SPY   QQQ   TLT   GLD   IEF   IWM
+Ticker                                    
+SPY     1.00  0.94 -0.12  0.13 -0.08  0.87
+QQQ     0.94  1.00 -0.07  0.14 -0.04  0.76
+TLT    -0.12 -0.07  1.00  0.23  0.91 -0.09
+GLD     0.13  0.14  0.23  1.00  0.31  0.13
+IEF    -0.08 -0.04  0.91  0.31  1.00 -0.05
+IWM     0.87  0.76 -0.09  0.13 -0.05  1.00
+
+Correlations stress:
+ Ticker   SPY   QQQ   TLT   GLD   IEF   IWM
+Ticker                                    
+SPY     1.00  0.97 -0.50  0.22 -0.55  0.95
+QQQ     0.97  1.00 -0.54  0.23 -0.59  0.89
+TLT    -0.50 -0.54  1.00  0.14  0.96 -0.38
+GLD     0.22  0.23  0.14  1.00  0.10  0.27
+IEF    -0.55 -0.59  0.96  0.10  1.00 -0.44
+IWM     0.95  0.89 -0.38  0.27 -0.44  1.00
+
+Shift in VaR contrib % (stress - full):
+ SPY    10.69
+QQQ     0.78
+TLT   -11.36
+GLD    -0.76
+IEF    -2.62
+IWM     3.26
+
+Saved chart.
